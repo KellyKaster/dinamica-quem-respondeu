@@ -3,6 +3,13 @@ import { lerSala } from "@/lib/kv";
 import { ehAdmin } from "@/lib/auth";
 import { estadoParaJogador, estadoParaAdmin } from "@/lib/sala";
 
+// Nunca deixa o Next.js cachear essa rota nem as buscas que ela faz no
+// banco — sem isso, em produção, o polling às vezes recebia respostas
+// "velhas" (de antes da última escrita), o que causava bugs como
+// jogadores "sumindo" da sala mesmo depois de terem entrado direitinho.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 // Rota consultada em polling pelas telas (jogador ou admin) pra saber o
 // estado atual da sala. Cada tipo de visitante recebe uma "fatia" diferente
 // dos dados — jogador nunca vê quem escreveu o quê antes da revelação.

@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { submeterPalpites } from "@/lib/sala";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function POST(request, { params }) {
   const { codigo } = await params;
   const { jogadorId, palpites } = await request.json();

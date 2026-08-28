@@ -3,6 +3,9 @@ import { ehAdmin } from "@/lib/auth";
 import { lerSala } from "@/lib/kv";
 import { gerarPlanilhaSala } from "@/lib/exportar";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function GET(request, { params }) {
   if (!(await ehAdmin())) {
     return NextResponse.json({ erro: "Não autorizado." }, { status: 401 });

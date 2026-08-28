@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { ehAdmin } from "@/lib/auth";
 import { avancarFase, reiniciarSala } from "@/lib/sala";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function POST(request, { params }) {
   if (!(await ehAdmin())) {
     return NextResponse.json({ erro: "Não autorizado." }, { status: 401 });
